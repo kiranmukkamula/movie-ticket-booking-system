@@ -1,0 +1,34 @@
+import React from 'react'
+import { assets1 } from '../assets/show-assets/assets1'
+import { CalendarIcon } from 'lucide-react'
+import { ClockIcon } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
+import { ArrowRight } from 'lucide-react'
+const HeroSection = () => {
+  const navigate=useNavigate();
+  return (
+    <div className="flex flex-col items-start justify-center gap-4 px-6 mt-0 md:px-16 lg:px-36 bg-cover bg-center h-screen bg-[url('backgroundImage_show.png')] relative w-full"
+>
+        <img src={assets1.marvelLogo} className='max-h-11 lg:h-11 mt-20'/>
+        <h1 className='text-5xl md:text-[70px] md:leading-18 font-semibold max-w-110'>Guardians <br/>of the Galaxy</h1>
+        <div className='flex items-center gap-4 text-gray-300'>
+            <span>Action | Adventure | Sci-Fi</span>
+            <div className='flex items-center gap-1'>
+                <CalendarIcon className='w-4.5 h-4.5'/>2018
+            </div>
+            <div className='flex items-center gap-1'>
+                <ClockIcon className='w-4.5 h-4.5'/>2h 8m
+            </div>
+        </div>
+        <p className='max-w-md text-gray-300'>A group of misfit outlaws — Star-Lord, Gamora, Drax, Rocket, and Groot — band together to stop the villain Ronan from using a powerful orb to destroy worlds.
+        In the process, they form an unlikely family and become the Guardians of the Galaxy.</p>
+        <button onClick={()=>navigate('/movies')} className='flex items-center gap-1 px-6 py-3 text-sm bg-primary hover:bg-primary-dull transition rounded-full font-medium cursor-pointer'>
+          Explore Movies
+          <ArrowRight className='w-5 h-5'/>
+        </button>
+        <div className='bg-gray-900'></div>
+    </div>
+  )
+}
+
+export default HeroSection
